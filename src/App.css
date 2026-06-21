@@ -1,0 +1,385 @@
+/* --- Global Reset & Styling --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0b0f19; /* Sleek Deep Midnight Dark Mode */
+  color: #e2e8f0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- Floating Developer Background Objects --- */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-color: #0b0f19; /* Solid dark background color with no hover changes */
+  overflow: hidden;
+}
+
+.dev-icon {
+  position: absolute;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  color: rgba(56, 189, 248, 0.06); /* Subtly integrated soft blue tone */
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Individual Symbol Positioning & Varied Motion Dynamics */
+.tag-icon {
+  font-size: 4rem;
+  top: 15%;
+  left: 10%;
+  animation: floatLinear 18s infinite ease-in-out;
+}
+
+.code-icon {
+  font-size: 5rem;
+  top: 65%;
+  left: 15%;
+  color: rgba(139, 92, 246, 0.05); /* Soft Purple */
+  animation: floatLinear 24s infinite ease-in-out reverse;
+}
+
+.bracket-icon {
+  font-size: 3.5rem;
+  top: 25%;
+  right: 15%;
+  animation: floatLinear 20s infinite ease-in-out 2s;
+}
+
+.terminal-icon {
+  font-size: 4.5rem;
+  top: 75%;
+  right: 20%;
+  color: rgba(236, 72, 153, 0.04); /* Soft Pink */
+  animation: floatLinear 16s infinite ease-in-out 1s;
+}
+
+.atom-icon {
+  font-size: 3.8rem;
+  top: 45%;
+  left: 45%;
+  animation: floatLinear 22s infinite ease-in-out;
+}
+
+/* Dynamic floating translation algorithm */
+@keyframes floatLinear {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-35px) translateX(15px) rotate(8deg);
+  }
+  66% {
+    transform: translateY(15px) translateX(-25px) rotate(-12deg);
+  }
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+}
+
+
+
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(40px);
+  animation: floatAround 25s infinite linear;
+} */
+
+ .bubble:nth-child(1) { width: 400px; height: 400px; top: 10%; left: -10%; animation-duration: 30s; }
+.bubble:nth-child(2) { width: 500px; height: 500px; bottom: 5%; right: -10%; animation-duration: 35s; background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(0,0,0,0) 70%); }
+.bubble:nth-child(3) { width: 300px; height: 300px; top: 50%; left: 60%; animation-duration: 20s; }
+.bubble:nth-child(4) { width: 350px; height: 350px; bottom: 40%; left: 20%; animation-duration: 28s; background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(0,0,0,0) 70%); }
+
+@keyframes floatAround {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  50% { transform: translateY(-40px) scale(1.1) rotate(180deg); }
+  100% { transform: translateY(0) scale(1) rotate(360deg); }
+}
+
+/* --- Navigation Bar --- */
+.Upper {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+  background: rgba(11, 15, 25, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.Upper a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.Upper a:hover {
+  color: #38bdf8;
+}
+
+/* --- Hero Section & Animated Heading --- */
+.Title {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- Clean Static Heading (Color Shifting Disabled) --- */
+.animated-heading {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  cursor: default;
+  
+  /* Fixed multi-tone horizontal highlight text gradient */
+  background: linear-gradient(to right, #38bdf8, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* Initial entrance slide reveal animation on page load */
+  animation: revealEntrance 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Safe Hover Effect: Small elastic pop layout scaling without changing color background grids */
+.animated-heading:hover {
+  transform: scale(1.04);
+}
+
+@keyframes revealEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Fixes long stretching layout issue */
+.Title p {
+  max-width: 650px;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* --- Content Layout Containers --- */
+.portfolio-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 20px 100px 20px;
+}
+
+.section-card {
+  background: rgba(22, 30, 49, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 40px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.section-card h3 {
+  font-size: 1.3rem;
+  color: #38bdf8;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  padding-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.summary-text {
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+/* --- Modern Skills Badge Grid --- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+.skills-grid h4 {
+  margin-bottom: 15px;
+  color: #f1f5f9;
+  font-size: 1.05rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tags span {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  transition: all 0.3s ease;
+}
+
+.tags span:hover {
+  background: #38bdf8;
+  color: #0b0f19;
+  transform: translateY(-2px);
+}
+
+.soft-tags span {
+  background: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.soft-tags span:hover {
+  background: #8b5cf6;
+  color: #0b0f19;
+}
+
+/* --- Clean Education Timeline (Replaces Table) --- */
+.education-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.edu-item {
+  border-left: 3px solid #8b5cf6;
+  padding-left: 20px;
+  margin-left: 5px;
+}
+
+.edu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+@media (max-width: 600px) {
+  .edu-header { flex-direction: column; align-items: flex-start; gap: 5px; }
+}
+
+.edu-header h4 { color: #f1f5f9; }
+.edu-year { font-size: 0.85rem; color: #94a3b8; }
+.edu-item p { color: #94a3b8; font-size: 0.95rem; }
+
+/* --- Achievements & Projects Lists --- */
+.custom-list {
+  list-style: none;
+}
+
+.custom-list li::before {
+  content: "⚡ ";
+}
+
+.custom-list li {
+  margin-bottom: 12px;
+  color: #cbd5e1;
+}
+
+.project-card h4 {
+  color: #f1f5f9;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.tech-used {
+  font-size: 0.9rem;
+  color: #8b5cf6;
+  margin-bottom: 15px;
+}
+
+.project-desc {
+  padding-left: 20px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.project-desc li {
+  margin-bottom: 8px;
+}
+
+/* --- Contact Footer --- */
+.Contact-section {
+  text-align: center;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 40px;
+}
+
+.Contact-section h3 {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: #94a3b8;
+  margin-bottom: 25px;
+}
+
+.contact-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #161e31;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: translateY(-3px);
+  background: rgba(56, 189, 248, 0.05);
+}
